@@ -49,7 +49,6 @@ import com.earth2me.essentials.updatecheck.UpdateChecker;
 import com.earth2me.essentials.userstorage.ModernUserMap;
 import com.earth2me.essentials.utils.FormatUtil;
 import com.earth2me.essentials.utils.VersionUtil;
-import io.papermc.lib.PaperLib;
 import net.ess3.api.Economy;
 import net.ess3.api.IEssentials;
 import net.ess3.api.IItemDb;
@@ -423,7 +422,7 @@ public class Essentials extends JavaPlugin implements net.ess3.api.IEssentials {
             }
 
             // Event Providers
-            if (PaperLib.isPaper()) {
+            if (VersionUtil.isPaper()) {
                 try {
                     Class.forName("com.destroystokyo.paper.event.player.PlayerRecipeBookClickEvent");
                     recipeBookEventProvider = new PaperRecipeBookListener(event -> {

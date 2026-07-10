@@ -1,6 +1,5 @@
 package com.earth2me.essentials;
 
-import io.papermc.lib.PaperLib;
 import net.ess3.provider.Provider;
 import net.essentialsx.providers.NullableProvider;
 import net.essentialsx.providers.ProviderData;
@@ -117,7 +116,7 @@ public class ProviderFactory {
                 if (paramType.isAssignableFrom(Plugin.class)) {
                     args[i] = essentials;
                 } else if (paramType.isAssignableFrom(boolean.class)) {
-                    args[i] = PaperLib.isPaper();
+                    args[i] = com.earth2me.essentials.utils.VersionUtil.isPaper();
                 } else {
                     throw new IllegalArgumentException("Unsupported parameter type " + paramType.getName());
                 }

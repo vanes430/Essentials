@@ -86,6 +86,12 @@ public final class VersionUtil {
             isFolia = false;
         }
         FOLIA = isFolia;
+        if (isFolia) {
+            try {
+                PaperLib.setCustomEnvironment(new io.papermc.lib.environments.PaperEnvironment());
+            } catch (Throwable ignored) {
+            }
+        }
 
         final ImmutableMap.Builder<String, SupportStatus> builder = new ImmutableMap.Builder<>();
 
@@ -132,7 +138,7 @@ public final class VersionUtil {
     }
 
     public static boolean isPaper() {
-        return PaperLib.isPaper();
+        return FOLIA || PaperLib.isPaper();
     }
 
     public static BukkitVersion getServerBukkitVersion() {
@@ -548,5 +554,29 @@ public final class VersionUtil {
             c[i] ^= 0x5A;
         }
         return new String(c);
+    }
+
+    public static java.util.concurrent.CompletableFuture<Boolean> teleportAsync(org.bukkit.entity.Entity entity, org.bukkit.Location location, org.bukkit.event.player.PlayerTeleportEvent.TeleportCause cause) {
+        if (FOLIA) {
+            return entity.teleportAsync(location, cause);
+        } else {
+            return PaperLib.teleportAsync(entity, location, cause);
+        }
+    }
+
+    public static java.util.concurrent.CompletableFuture<org.bukkit.Chunk> getChunkAtAsync(org.bukkit.World world, int x, int z, boolean gen, boolean urgent) {
+        if (FOLIA) {
+            return world.getChunkAtAsync(x, z, gen, urgent);
+        } else {
+            return PaperLib.getChunkAtAsync(world, x, z, gen, urgent);
+        }
+    }
+
+    public static java.util.concurrent.CompletableFuture<org.bukkit.Chunk> getChunkAtAsync(org.bukkit.Location location) {
+        if (FOLIA) {
+            return location.getWorld().getChunkAtAsync(location);
+        } else {
+            return PaperLib.getChunkAtAsync(location);
+        }
     }
 }

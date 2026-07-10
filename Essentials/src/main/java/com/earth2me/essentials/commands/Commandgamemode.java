@@ -59,8 +59,11 @@ public class Commandgamemode extends EssentialsLoopCommand {
             return;
         }
 
-        user.getBase().setGameMode(gameMode);
-        user.sendTl("gameMode", user.playerTl(user.getBase().getGameMode().toString().toLowerCase(Locale.ENGLISH)), user.getDisplayName());
+        final GameMode finalGameMode = gameMode;
+        ess.scheduleEntityDelayedTask(user.getBase(), () -> {
+            user.getBase().setGameMode(finalGameMode);
+            user.sendTl("gameMode", user.playerTl(user.getBase().getGameMode().toString().toLowerCase(Locale.ENGLISH)), user.getDisplayName());
+        });
     }
 
     private void setUserGamemode(final CommandSource sender, final GameMode gameMode, final User user) throws NotEnoughArgumentsException {
@@ -73,8 +76,10 @@ public class Commandgamemode extends EssentialsLoopCommand {
             return;
         }
 
-        user.getBase().setGameMode(gameMode);
-        sender.sendTl("gameMode", sender.tl(gameMode.toString().toLowerCase(Locale.ENGLISH)), user.getDisplayName());
+        ess.scheduleEntityDelayedTask(user.getBase(), () -> {
+            user.getBase().setGameMode(gameMode);
+            sender.sendTl("gameMode", sender.tl(gameMode.toString().toLowerCase(Locale.ENGLISH)), user.getDisplayName());
+        });
     }
 
     // essentials.gamemode will let them change to any but essentials.gamemode.survival would only let them change to survival.
